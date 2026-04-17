@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Director</h2>
+  <a href="index.html">Salir</a>
+</div>
+
+<div class="main2">
+  <div class="panel-card">
+
+    <h2>Registrar Alumno</h2>
+    <input id="alumno">
+    <button onclick="registrarAlumno(document.getElementById('alumno').value)">Registrar</button>
+    <p id="msg"></p>
+
+    <h2>Aprobar Maestro</h2>
+    <input id="maestro">
+    <button onclick="aprobarMaestro()">Aprobar</button>
+    <p id="msg2"></p>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>Alumno</h2>
+  <a href="index.html">Salir</a>
+</div>
+
+<div class="main2">
+  <div class="panel-card">
+
+    <h2>Mis Calificaciones</h2>
+
+    <table>
+      <tr><th>Materia</th><th>Calificación</th></tr>
+      <tbody id="tabla"></tbody>
+    </table>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+const user = JSON.parse(localStorage.getItem("usuarioActivo"));
+const datos = obtenerCalificaciones(user.nombre);
+
+const tabla = document.getElementById("tabla");
+
+if (datos.length === 0) {
+  tabla.innerHTML = "<tr><td colspan='2'>Sin datos</td></tr>";
+} else {
+  datos.forEach(c => {
+    tabla.innerHTML += <tr><td>${c.materia}</td><td>${c.calificacion}</td></tr>;
+  });
+}
+</script>
+
+</body>
+</html>
